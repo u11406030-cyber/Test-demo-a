@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="倒數結束前盡可能擊中移動目標，挑戰你的反應與手速。">
+  <title>倒數爆點｜手速挑戰</title>
+  <style>
+    :root{--ink:#10100f;--paper:#f2f0ea;--lime:#ccff00;--orange:#ff5c35;--muted:#77766f}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,"Microsoft JhengHei","Noto Sans TC",sans-serif}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit}
+    .shell{min-height:100vh;padding:0 5vw;overflow:hidden;background:radial-gradient(circle at 78% 48%,rgba(204,255,0,.16),transparent 26%),linear-gradient(90deg,rgba(16,16,15,.035) 1px,transparent 1px),var(--paper);background-size:auto,7.5vw 100%,auto}
+    .topbar{height:84px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-bottom:1px solid rgba(16,16,15,.2)}
+    .brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:900;letter-spacing:-.5px}.brand-mark{width:30px;height:30px;display:grid;place-items:center;background:var(--ink);color:var(--lime);border-radius:50%;font-size:20px;transform:rotate(-15deg)}
+    .tagline{margin:0;color:var(--muted);font-size:12px;letter-spacing:.14em}.best-pill{justify-self:end;display:flex;align-items:center;gap:10px;border:1px solid var(--ink);border-radius:99px;padding:7px 8px 7px 15px;font-size:10px;letter-spacing:.12em}.best-pill strong{min-width:36px;padding:7px 10px;border-radius:99px;background:var(--ink);color:white;text-align:center;font-size:13px}
+    .hero{min-height:calc(100vh - 136px);display:grid;grid-template-columns:minmax(300px,.8fr) minmax(500px,1.2fr);gap:clamp(40px,7vw,110px);align-items:center;padding:44px 0 36px}.intro{max-width:560px}.eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 24px;font-family:Consolas,monospace;font-size:11px;letter-spacing:.18em}.eyebrow i{width:8px;height:8px;background:var(--orange);border-radius:50%;box-shadow:0 0 0 5px rgba(255,92,53,.15)}
+    h1{margin:0;font-size:clamp(54px,5.5vw,92px);line-height:.91;letter-spacing:-.075em;font-weight:900}h1 em{position:relative;font-style:normal;z-index:0}h1 em:after{content:"";position:absolute;z-index:-1;left:-2%;right:-2%;bottom:5%;height:26%;background:var(--lime);transform:rotate(-1.5deg)}.lead{max-width:450px;margin:28px 0 32px;color:#5d5c57;font-size:15px;line-height:1.8}
+    .duration{display:flex;align-items:center;gap:18px;margin-bottom:18px}.duration>span{font-family:Consolas,monospace;color:var(--muted);font-size:10px;letter-spacing:.15em}.duration>div{display:flex;background:#dedcd5;border-radius:99px;padding:4px}.duration button{border:0;background:transparent;color:#6c6b65;border-radius:99px;padding:8px 16px;cursor:pointer;font-size:12px;font-weight:700}.duration button.selected{background:var(--ink);color:white}.duration button:disabled{cursor:not-allowed;opacity:.7}
+    .start{width:min(100%,335px);display:flex;justify-content:space-between;align-items:center;border:0;background:var(--ink);color:white;padding:9px 10px 9px 23px;border-radius:8px;cursor:pointer;font-size:15px;font-weight:800;transition:.18s}.start:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 10px 24px rgba(16,16,15,.15)}.start:disabled{opacity:.55;cursor:not-allowed}.arrow{width:42px;height:42px;display:grid;place-items:center;border-radius:5px;background:var(--lime);color:var(--ink);font-size:21px}.hint{margin:12px 0 0 5px;font-size:10px;color:#99978f;letter-spacing:.08em}
+    .game-column{width:100%;max-width:760px;justify-self:end}.hud{position:relative;height:104px;display:grid;grid-template-columns:1fr 140px 1fr;align-items:center;margin-bottom:12px}.hud>div:not(.clock){display:flex;flex-direction:column}.hud>div>span{color:var(--muted);font-family:Consolas,monospace;font-size:9px;letter-spacing:.2em}.hud>div>strong{font-size:30px;line-height:1;letter-spacing:-.05em}.hud .combo{align-items:flex-end}
+    .clock{position:absolute;left:50%;top:0;transform:translateX(-50%);width:104px;height:104px;padding:3px;border-radius:50%;background:conic-gradient(var(--lime) var(--progress),#d7d5cf 0)}.clock:before{content:"";position:absolute;inset:-6px;border:1px dashed #aaa89f;border-radius:50%}.clock>div{width:100%;height:100%;display:grid;place-content:center;text-align:center;background:var(--ink);color:white;border-radius:50%}.clock strong{font-family:Consolas,monospace;font-size:22px;font-weight:600}.clock span{font-size:8px;color:#aaa;letter-spacing:.1em}
+    .arena{position:relative;height:min(54vh,520px);min-height:370px;overflow:hidden;border-radius:22px;border:1px solid rgba(255,255,255,.08);background:#151514;box-shadow:0 28px 65px rgba(16,16,15,.18);cursor:crosshair;isolation:isolate}.arena:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent,rgba(0,0,0,.27));z-index:-1}.grid{position:absolute;inset:0;z-index:-1;opacity:.18;background-image:linear-gradient(rgba(255,255,255,.17) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.17) 1px,transparent 1px);background-size:48px 48px}.corner{position:absolute;color:#777;font-family:Consolas,monospace;font-size:9px;letter-spacing:.16em}.tl{top:20px;left:22px}.br{right:22px;bottom:18px}
+    .target{position:absolute;transform:translate(-50%,-50%);display:none;place-items:center;padding:0;border:1px solid var(--lime);border-radius:50%;background:rgba(204,255,0,.12);cursor:pointer;animation:target-in .15s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 26px rgba(204,255,0,.2)}.target.show{display:grid}.target:before,.target:after{content:"";position:absolute;background:var(--lime);opacity:.35}.target:before{width:140%;height:1px}.target:after{height:140%;width:1px}.target span{width:39%;height:39%;border-radius:50%;background:var(--lime);box-shadow:0 0 18px rgba(204,255,0,.85)}@keyframes target-in{from{transform:translate(-50%,-50%) scale(.4);opacity:.1}}
+    .message{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;text-align:center}.message.hidden{display:none}.message strong{margin-top:20px;font-size:clamp(24px,3vw,42px);letter-spacing:-.04em}.message p{margin:9px 0 0;color:#8f8f89;font-size:12px}.pulse{width:42px;height:42px;border-radius:50%;border:1px solid var(--lime);box-shadow:0 0 0 12px rgba(204,255,0,.06);animation:pulse 1.5s infinite}@keyframes pulse{50%{transform:scale(.8);box-shadow:0 0 0 25px rgba(204,255,0,0)}}
+    .results{background:rgba(16,16,15,.8);backdrop-filter:blur(8px)}.results .label{color:var(--lime);font-family:Consolas,monospace;font-size:10px;letter-spacing:.24em}.results strong{margin:8px 0 0;font-size:82px;line-height:1}.results strong small{margin-left:5px;color:#777;font-size:14px}.results button{margin-top:24px;border:0;border-radius:99px;background:var(--lime);padding:12px 22px;cursor:pointer;font-weight:900}.flash{position:absolute;left:50%;top:18%;transform:translateX(-50%);color:var(--lime);font-size:28px;font-weight:900;pointer-events:none;animation:flash-up .28s ease-out forwards}.flash.miss{color:var(--orange);font-size:14px;letter-spacing:.15em}@keyframes flash-up{to{transform:translate(-50%,-28px);opacity:0}}
+    .urgent .clock{animation:urgency .55s infinite alternate}.urgent .clock>div{background:var(--orange)}@keyframes urgency{to{transform:translateX(-50%) scale(1.06)}}footer{height:52px;display:flex;align-items:center;gap:30px;border-top:1px solid rgba(16,16,15,.2);color:#85847e;font-family:Consolas,monospace;font-size:9px;letter-spacing:.14em}footer span:last-child{margin-left:auto}
+    @media(max-width:900px){.shell{padding:0 22px;overflow:visible}.topbar{grid-template-columns:1fr 1fr}.tagline{display:none}.hero{grid-template-columns:1fr;gap:38px;padding-top:38px}.intro{max-width:none}h1{font-size:clamp(58px,13vw,82px)}.lead{max-width:600px}.game-column{max-width:none}.arena{height:520px}footer{margin-top:35px}}
+    @media(max-width:560px){.shell{padding:0 16px}.topbar{height:70px}.hero{padding-top:30px}h1{font-size:54px}.lead{margin:22px 0;font-size:14px}.start{width:100%}.hud{grid-template-columns:1fr 100px 1fr}.clock{width:88px;height:88px;top:8px}.clock strong{font-size:18px}.arena{min-height:390px;height:52vh;border-radius:16px}footer{gap:12px;justify-content:space-between}footer span:last-child{margin-left:0}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+  </style>
+</head>
+<body>
+  <main class="shell" id="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">⌁</span><span>倒數爆點</span></div>
+      <p class="tagline">手速快，分數就高。</p>
+      <div class="best-pill"><span>最高</span><strong id="best">0</strong></div>
+    </header>
+
+    <section class="hero">
+      <div class="intro">
+        <p class="eyebrow"><i></i> COUNTDOWN RUSH</p>
+        <h1>時間在跑。<br><em>你能多快？</em></h1>
+        <p class="lead">倒數結束前，盡可能擊中移動目標。連續命中會縮小目標，也會讓每次得分更高。</p>
+        <div class="duration">
+          <span>局長</span>
+          <div id="durations">
+            <button class="selected" data-seconds="10">10秒</button>
+            <button data-seconds="20">20秒</button>
+            <button data-seconds="30">30秒</button>
+          </div>
+        </div>
+        <button class="start" id="start"><span id="start-text">開始挑戰</span><span class="arrow">↗</span></button>
+        <p class="hint">點擊圓點 · 點空處會扣 5 分</p>
+      </div>
+
+      <div class="game-column">
+        <div class="hud" aria-live="polite">
+          <div><span>得分</span><strong id="score">000</strong></div>
+          <div class="clock" id="clock" style="--progress:360deg"><div><strong id="time">10.0</strong><span>秒</span></div></div>
+          <div class="combo"><span>連擊</span><strong id="combo">×0</strong></div>
+        </div>
+        <div class="arena" id="arena" aria-label="遊戲區域">
+          <div class="grid"></div><span class="corner tl">A—01</span><span class="corner br" id="corner-time">T—10</span>
+          <button class="target" id="target" aria-label="擊中目標"><span></span></button>
+          <div class="message" id="idle"><span class="pulse"></span><strong>準備好了嗎？</strong><p>按下「開始挑戰」啟動倒數</p></div>
+          <div class="message results hidden" id="results"><span class="label">TIME UP</span><strong><b id="result-score">0</b><small>分</small></strong><p id="result-copy">再快一點就破紀錄。</p><button id="again">再來一次 ↗</button></div>
+        </div>
+      </div>
+    </section>
+    <footer><span>01 — 選時間</span><span>02 — 連續命中</span><span>03 — 刷新紀錄</span></footer>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+      const el = id => document.getElementById(id);
+      const shell=el("shell"),arena=el("arena"),target=el("target"),idle=el("idle"),results=el("results"),scoreEl=el("score"),comboEl=el("combo"),timeEl=el("time"),clock=el("clock"),bestEl=el("best"),start=el("start"),startText=el("start-text"),cornerTime=el("corner-time");
+      let state="idle",duration=10,timeLeft=10,score=0,combo=0,best=0,endTime=0,frame=0,flashTimer=0;
+      try { best=Number(localStorage.getItem("countdown-rush-best")||0); } catch (_) {}
+      bestEl.textContent=best;
+
+      function render(){
+        scoreEl.textContent=String(score).padStart(3,"0"); comboEl.textContent="×"+combo; timeEl.textContent=timeLeft.toFixed(1); cornerTime.textContent="T—"+String(Math.ceil(timeLeft)).padStart(2,"0");
+        clock.style.setProperty("--progress",Math.max(0,Math.min(360,timeLeft/duration*360))+"deg"); shell.classList.toggle("urgent",state==="playing"&&timeLeft<=3);
+      }
+      function moveTarget(){
+        const size=Math.max(42,74-Math.floor(combo/3)*4); target.style.width=size+"px";target.style.height=size+"px";target.style.left=(10+Math.random()*80)+"%";target.style.top=(14+Math.random()*72)+"%";
+        target.style.animation="none";void target.offsetWidth;target.style.animation="target-in .15s cubic-bezier(.2,.8,.2,1)";
+      }
+      function showFlash(text,isMiss){
+        clearTimeout(flashTimer);const old=arena.querySelector(".flash");if(old)old.remove();const node=document.createElement("div");node.className="flash"+(isMiss?" miss":"");node.textContent=text;arena.appendChild(node);flashTimer=setTimeout(()=>node.remove(),280);
+      }
+      function begin(){
+        cancelAnimationFrame(frame);state="playing";score=0;combo=0;timeLeft=duration;endTime=performance.now()+duration*1000;idle.classList.add("hidden");results.classList.add("hidden");target.classList.add("show");start.disabled=true;moveTarget();render();frame=requestAnimationFrame(tick);
+      }
+      function finish(){
+        state="finished";timeLeft=0;target.classList.remove("show");start.disabled=false;startText.textContent="再玩一局";const oldBest=best;if(score>best){best=score;try{localStorage.setItem("countdown-rush-best",String(best));}catch(_){}}bestEl.textContent=best;el("result-score").textContent=score;el("result-copy").textContent=score>oldBest?"新紀錄！這手速有點狠。":"差一點，再快一點就破紀錄。";results.classList.remove("hidden");render();
+      }
+      function tick(now){timeLeft=Math.max(0,(endTime-now)/1000);render();if(timeLeft<=0){finish();return}frame=requestAnimationFrame(tick)}
+      target.addEventListener("click",event=>{event.stopPropagation();if(state!=="playing")return;combo++;const points=10+Math.min(40,Math.floor(combo/3)*5);score+=points;showFlash("+"+points,false);moveTarget();render()});
+      arena.addEventListener("click",()=>{if(state!=="playing")return;combo=0;score=Math.max(0,score-5);showFlash("MISS −5",true);render()});
+      start.addEventListener("click",begin);el("again").addEventListener("click",event=>{event.stopPropagation();begin()});
+      el("durations").addEventListener("click",event=>{const button=event.target.closest("button");if(!button||state==="playing")return;duration=Number(button.dataset.seconds);timeLeft=duration;state="idle";startText.textContent="開始挑戰";results.classList.add("hidden");idle.classList.remove("hidden");document.querySelectorAll("#durations button").forEach(b=>b.classList.toggle("selected",b===button));render()});
+      render();
+    })();
+  </script>
+</body>
+</html>
